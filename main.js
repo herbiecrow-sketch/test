@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════
 
 const TRIGGER    = '25+';
-const IFRAME_URL = 'example.com';
+const IFRAME_URL = 'https://playbedwars.com';   
 
 // ═══════════════════════════════════════════════════════
 //  Everything below is setup — no need to edit
