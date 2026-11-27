@@ -2,8 +2,8 @@
 //  CHANGE THESE
 // ═══════════════════════════════════════════════════════
 
-const TRIGGER    = '25+';   // the problem that opens the iframe
-const IFRAME_URL = 'python.org';      // leave '' for inline srcdoc, or set a URL
+const TRIGGER    = '25+';
+const IFRAME_URL = 'https://www.python.org';
 
 // ═══════════════════════════════════════════════════════
 //  Everything below is setup — no need to edit
@@ -21,7 +21,6 @@ const CALC_HTML = `
 <html>
 <head>
   <meta charset="utf-8">
-  <base href="./">
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; background:#111; color:#eee;
@@ -44,7 +43,47 @@ const CALC_HTML = `
     <button id="lockBtn">Lock mouse</button>
     <p id="hint">Press Esc to unlock</p>
   </div>
-  <script src="calc.js"><\/script>
+  <script>
+    const display = document.getElementById('display');
+    const keys    = document.getElementById('keys');
+    const lockBtn = document.getElementById('lockBtn');
+    const hint    = document.getElementById('hint');
+    let acc = 0, op = null, fresh = true;
+    '7 8 9 ÷ 4 5 6 × 1 2 3 − 0 . = +'.split(' ').forEach(ch => {
+      const b = document.createElement('button');
+      b.textContent = ch;
+      b.addEventListener('click', () => press(ch));
+      keys.appendChild(b);
+    });
+    function press(ch) {
+      if ((ch >= '0' && ch <= '9') || ch === '.') {
+        display.textContent = fresh ? ch : display.textContent + ch;
+        fresh = false;
+      } else if (ch === '=') {
+        const b = parseFloat(display.textContent);
+        acc = op ? evalOp(acc, b, op) : b;
+        op = null; fresh = true;
+        display.textContent = String(acc);
+      } else {
+        const a = parseFloat(display.textContent);
+        if (op) { acc = evalOp(acc, a, op); display.textContent = String(acc); }
+        else { acc = a; }
+        op = ch; fresh = true;
+      }
+    }
+    function evalOp(a, b, o) {
+      return o === '+' ? a + b : o === '−' ? a - b
+           : o === '×' ? a * b : a / b;
+    }
+    lockBtn.addEventListener('click', () => {
+      document.documentElement.requestPointerLock();
+    });
+    document.addEventListener('pointerlockchange', () => {
+      const locked = document.documentElement.pointerLockElement !== null;
+      lockBtn.style.display = locked ? 'none' : '';
+      hint.style.display    = locked ? '' : 'none';
+    });
+  <\/script>
 </body>
 </html>`;
 
@@ -60,9 +99,9 @@ function openCalculator() {
 const input = document.getElementById('userInput');
 let triggered = false;
 
-input.addEventListener('input', () => {
+input.addEventListener('keydown', (e) => {
   if (triggered) return;
-  if (input.value.endsWith(TRIGGER)) {
+  if (e.key === 'Enter' && input.value === TRIGGER) {
     triggered = true;
     openCalculator();
   }
