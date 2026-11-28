@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════
 
 const TRIGGER    = '25+';
-const IFRAME_URL = 'https://doodlecube.com';   
+const IFRAME_URL = 'https://doodlecube.io';   
 
 // ═══════════════════════════════════════════════════════
 //  Everything below is setup — no need to edit
