@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════
 
 const TRIGGER    = '25+';
-const IFRAME_URL = 'proxy.html';   
+const IFRAME_URL = 'side.html';   
 
 // ═══════════════════════════════════════════════════════
 //  Everything below is setup — no need to edit
